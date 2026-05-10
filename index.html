@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Library | AI-Powered Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --accent-primary: #818cf8;
+            --accent-secondary: #c084fc;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top left, #0f172a, #1e293b, #020617);
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glow-button {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glow-button:hover {
+            box-shadow: 0 0 20px rgba(129, 140, 248, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .animated-blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(129, 140, 248, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(40px);
+            animation: float 20s infinite alternate;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(100px, 50px) scale(1.1); }
+            100% { transform: translate(-50px, 100px) scale(0.9); }
+        }
+
+        .hero-title {
+            font-family: 'Outfit', sans-serif;
+            line-height: 1.1;
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-primary);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .portal-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .portal-card:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background Blobs -->
+    <div class="animated-blob top-[-10%] left-[-10%]"></div>
+    <div class="animated-blob bottom-[-10%] right-[-10%]" style="animation-delay: -5s; background: radial-gradient(circle, rgba(192, 132, 252, 0.1) 0%, transparent 70%);"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 px-6 py-6 lg:px-12">
+        <div class="max-w-7xl mx-auto flex justify-between items-center glass-card px-8 py-4 rounded-2xl">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-indigo-500 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                    <i class="fas fa-book-open text-white text-xl"></i>
+                </div>
+                <span class="text-2xl font-bold tracking-tight outfit-font">Lumina<span class="text-indigo-400">Lib</span></span>
+            </div>
+            
+            <div class="hidden md:flex items-center space-x-10 text-sm font-medium tracking-wide">
+                <a href="#" class="nav-link text-slate-300 hover:text-white uppercase">Features</a>
+                <a href="#" class="nav-link text-slate-300 hover:text-white uppercase">AI Security</a>
+                <a href="#" class="nav-link text-slate-300 hover:text-white uppercase">Resources</a>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <button class="px-6 py-2.5 rounded-xl border border-slate-700 text-sm font-semibold hover:bg-slate-800 transition-all">Support</button>
+                <button class="glow-button px-6 py-2.5 rounded-xl bg-indigo-500 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20">Get Started</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="pt-40 pb-20 px-6">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <div class="space-y-8">
+                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-bold uppercase tracking-widest">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
+                    </span>
+                    <span>AI-Powered Verification Active</span>
+                </div>
+                
+                <h1 class="hero-title text-6xl lg:text-7xl font-bold">
+                    Next-Gen <br>
+                    <span class="gradient-text">Library Intelligence</span>
+                </h1>
+                
+                <p class="text-xl text-slate-400 max-w-lg leading-relaxed">
+                    Seamlessly manage resources, automate attendance, and secure your library with advanced facial recognition and real-time analytics.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <div class="glass-card p-1 rounded-2xl flex items-center space-x-2 w-full max-w-md">
+                        <input type="email" placeholder="Enter student email..." class="bg-transparent border-none focus:ring-0 px-4 py-2 w-full text-sm text-white placeholder-slate-500">
+                        <button class="bg-indigo-600 hover:bg-indigo-500 text-white px-6 py-3 rounded-xl font-bold text-sm transition-all whitespace-nowrap">
+                            Join Library
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-8 pt-8">
+                    <div class="text-center">
+                        <p class="text-3xl font-bold">10k+</p>
+                        <p class="text-xs text-slate-500 uppercase tracking-widest font-bold">Books</p>
+                    </div>
+                    <div class="w-px h-8 bg-slate-800"></div>
+                    <div class="text-center">
+                        <p class="text-3xl font-bold">2.5k</p>
+                        <p class="text-xs text-slate-500 uppercase tracking-widest font-bold">Students</p>
+                    </div>
+                    <div class="w-px h-8 bg-slate-800"></div>
+                    <div class="text-center">
+                        <p class="text-3xl font-bold">99%</p>
+                        <p class="text-xs text-slate-500 uppercase tracking-widest font-bold">Security</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Portal Selection -->
+            <div class="grid sm:grid-cols-2 gap-6">
+                <!-- Student Portal -->
+                <div class="portal-card glass-card p-8 rounded-[2.5rem] flex flex-col items-center text-center space-y-6 group cursor-pointer border-indigo-500/10">
+                    <div class="w-20 h-20 bg-indigo-500/10 rounded-3xl flex items-center justify-center group-hover:bg-indigo-500/20 transition-all">
+                        <i class="fas fa-user-graduate text-3xl text-indigo-400"></i>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="text-2xl font-bold">Student Portal</h3>
+                        <p class="text-sm text-slate-500">Check borrowed books, entry/exit timings, and pay fines.</p>
+                    </div>
+                    <button class="w-full py-4 bg-white/5 group-hover:bg-indigo-500 group-hover:text-white rounded-2xl font-bold transition-all text-indigo-400">
+                        Login as Student
+                    </button>
+                </div>
+
+                <!-- Admin Portal -->
+                <div class="portal-card glass-card p-8 rounded-[2.5rem] flex flex-col items-center text-center space-y-6 group cursor-pointer border-purple-500/10">
+                    <div class="w-20 h-20 bg-purple-500/10 rounded-3xl flex items-center justify-center group-hover:bg-purple-500/20 transition-all">
+                        <i class="fas fa-user-shield text-3xl text-purple-400"></i>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="text-2xl font-bold">Admin Portal</h3>
+                        <p class="text-sm text-slate-500">Manage inventory, monitor attendance, and view analytics.</p>
+                    </div>
+                    <button class="w-full py-4 bg-white/5 group-hover:bg-purple-500 group-hover:text-white rounded-2xl font-bold transition-all text-purple-400">
+                        Access Dashboard
+                    </button>
+                </div>
+
+                <!-- AI Feature Highlight -->
+                <div class="col-span-full glass-card p-6 rounded-3xl flex items-center justify-between border-slate-700/50">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-emerald-500/10 rounded-full flex items-center justify-center">
+                            <i class="fas fa-face-viewfinder text-emerald-400"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold">Face Recognition Enabled</p>
+                            <p class="text-xs text-slate-500">30% Match Threshold for Verification</p>
+                        </div>
+                    </div>
+                    <div class="flex -space-x-3">
+                        <div class="w-8 h-8 rounded-full border-2 border-slate-900 bg-slate-800 flex items-center justify-center text-[10px] font-bold">JD</div>
+                        <div class="w-8 h-8 rounded-full border-2 border-slate-900 bg-indigo-600 flex items-center justify-center text-[10px] font-bold">AK</div>
+                        <div class="w-8 h-8 rounded-full border-2 border-slate-900 bg-purple-600 flex items-center justify-center text-[10px] font-bold">MS</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Meta -->
+    <footer class="mt-auto py-10 border-t border-slate-800/50">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:row justify-between items-center opacity-50 text-xs">
+            <p>&copy; 2026 Lumina Library Management System. All Rights Reserved.</p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">System Status</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
